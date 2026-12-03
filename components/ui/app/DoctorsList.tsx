@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import { BookingDialog } from "@/components/ui/app/bookingDialog";
+import { Button } from "@/components/ui/button";
 import { DOCTORS } from "@/lib/data";
 import { Award, Globe, MapPin, Search } from "lucide-react";
 import Image from "next/image";
@@ -69,7 +70,7 @@ export function DoctorsList() {
               className="group overflow-hidden rounded-3xl border border-border/60 bg-background/70 transition-all hover:-translate-y-1 hover:shadow-lg"
             >
               <div className="relative aspect-[4/5] overflow-hidden">
-              <Image src={"/doctor-1.jpg"} alt={d.name} fill />
+              <Image src={"/placeholders/doctor-avatar.svg"} alt={d.name} fill />
                 <div className="absolute left-3 top-3 rounded-full bg-card/90 px-2.5 py-1 text-xs font-semibold backdrop-blur">
                   <Award className="mr-1 inline size-3 text-primary" />
                   {d.experience}+ yrs
@@ -88,12 +89,11 @@ export function DoctorsList() {
                     <Globe className="size-3" />{d.languages.join(", ")}
                   </span>
                 </div>
-                <Link
-                  href="/book"
-                  className="mt-4 flex w-full items-center justify-center rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
-                >
-                  Book appointment
-                </Link>
+                <BookingDialog note={`Consultation with ${d.name}`}>
+                  <Button className="mt-4 w-full rounded-full">
+                    Book on WhatsApp
+                  </Button>
+                </BookingDialog>
               </div>
             </article>
           ))}

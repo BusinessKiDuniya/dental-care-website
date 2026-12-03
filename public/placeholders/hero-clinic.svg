@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6F4F3"/>
+      <stop offset="55%" stop-color="#D9F2EA"/>
+      <stop offset="100%" stop-color="#E3EEF8"/>
+    </linearGradient>
+    <linearGradient id="card" x1="250" y1="120" x2="550" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F4FAF9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" rx="32" fill="url(#bg)"/>
+  <circle cx="150" cy="130" r="90" fill="#0E747A" fill-opacity="0.08"/>
+  <circle cx="670" cy="480" r="110" fill="#0C6E62" fill-opacity="0.08"/>
+  <rect x="190" y="105" width="420" height="390" rx="28" fill="url(#card)" stroke="#BFE0DC" stroke-width="2"/>
+  <rect x="235" y="150" width="120" height="24" rx="12" fill="#D5EFEA"/>
+  <circle cx="400" cy="275" r="76" fill="#E8F6F4" stroke="#0E747A" stroke-opacity="0.25" stroke-width="2"/>
+  <path d="M372 246c-12 0-22 10-22 24 0 22 12 46 21 56 4 4 9 3 11-2l8-22c2-6 8-10 10-10s8 4 10 10l8 22c2 5 7 6 11 2 9-10 21-34 21-56 0-14-10-24-22-24-10 0-18 5-28 5s-18-5-28-5Z" fill="#0E747A" fill-opacity="0.85"/>
+  <rect x="275" y="382" width="250" height="16" rx="8" fill="#CBE7E3"/>
+  <rect x="320" y="414" width="160" height="12" rx="6" fill="#DCEFEF"/>
+  <text x="400" y="465" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#0E747A">Clinic Hero Placeholder (Demo Visual)</text>
+</svg>

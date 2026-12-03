@@ -6,7 +6,7 @@ import Image from "next/image";
 
 const FILTERS = ["All", "Aligners", "Veneers", "Implants", "Whitening", "Makeover"];
 
-const ITEMS = Array.from({ length: 12 }).map((_, i) => ({
+const ITEMS = Array.from({ length: 6 }).map((_, i) => ({
   id: i,
   category: FILTERS[(i % (FILTERS.length - 1)) + 1],
   treatment: TREATMENTS[i % TREATMENTS.length],
@@ -17,7 +17,7 @@ export function GalleryGrid() {
   const list = active === "All" ? ITEMS : ITEMS.filter((i) => i.category === active);
 
   return (
-    <section className="px-4 py-20 sm:px-6 lg:px-8">
+    <section className="px-4 py-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap justify-center gap-2">
           {FILTERS.map((f) => (
@@ -39,7 +39,7 @@ export function GalleryGrid() {
           {list.map((it) => (
             <article
               key={it.id}
-              className="group overflow-hidden rounded-3xl border border-border/60 bg-background/70"
+              className="group overflow-hidden rounded-3xl border border-border/60 bg-background/80"
             >
               <div className="grid aspect-4/3 grid-cols-2 gap-px bg-border">
                 <BeforeAfterPanel label="Before" tone="muted" image={it.treatment.beforeTreatment} />
@@ -53,7 +53,7 @@ export function GalleryGrid() {
                   <div className="font-display font-semibold">{it.treatment.name}</div>
                 </div>
                 <span className="rounded-full bg-mint/30 px-3 py-1 text-xs font-semibold text-mint-foreground">
-                  Verified
+                  Before &amp; After
                 </span>
               </div>
             </article>
@@ -64,20 +64,31 @@ export function GalleryGrid() {
   );
 }
 
-function BeforeAfterPanel({ label, tone,image }: { label: string; tone: "muted" | "bright"; image: string }) {
+function BeforeAfterPanel({
+  label,
+  tone,
+  image,
+}: {
+  label: string;
+  tone: "muted" | "bright";
+  image: string;
+}) {
   return (
     <div
-      className={`relative grid place-items-center text-foreground/30 ${
+      className={`relative grid place-items-center ${
         tone === "muted" ? "bg-secondary/60" : "bg-linear-to-br from-mint/40 to-primary/20"
       }`}
     >
-      <Image src={image} alt={"impression image"} fill />
-      {/* <span className="font-display text-3xl font-bold opacity-50">
-        {label === "Before" ? "🦷" : "✨"}
-      </span>
-      <span className="absolute left-2 top-2 rounded-full bg-card/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+      <Image
+        src={image}
+        alt={`${label} dental treatment result`}
+        fill
+        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 17vw"
+        className="object-cover"
+      />
+      <span className="absolute left-2 top-2 rounded-full bg-card/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-foreground">
         {label}
-      </span> */}
+      </span>
     </div>
   );
 }

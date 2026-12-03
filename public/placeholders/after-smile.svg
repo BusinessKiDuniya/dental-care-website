@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#E2F4F0"/>
+  <circle cx="200" cy="180" r="78" fill="#FFFFFF" stroke="#9ED8CD" stroke-width="2"/>
+  <path d="M158 176c14 26 70 26 84 0" stroke="#0E747A" stroke-width="9" stroke-linecap="round"/>
+  <text x="200" y="310" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#0E747A">Sample After Placeholder</text>
+</svg>

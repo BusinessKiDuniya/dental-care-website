@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Controller, UseFormReturn } from "react-hook-form";
 import { format } from "date-fns";
-import { CalendarIcon, Loader2 } from "lucide-react";
+import { CalendarIcon, MessageCircle } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { getAvailableSlots } from "@/lib/availability";
@@ -26,30 +26,34 @@ import { DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/di
 
 interface BookingFormStepProps {
   form: UseFormReturn<BookingFormValues>;
+  clinicName: string;
+  treatmentOptions?: Array<{ slug: string; name: string }>;
   onSubmit: (values: BookingFormValues) => void;
-  isSending: boolean;
-  submitError: string;
 }
 
 export function BookingFormStep({
   form,
+  clinicName,
+  treatmentOptions,
   onSubmit,
-  isSending,
-  submitError,
 }: BookingFormStepProps) {
   const selectedDate = form.watch("date");
   const [slots, setSlots] = useState<string[]>([]);
   const [loadingSlots, setLoadingSlots] = useState(false);
 
-  // Re-fetch available slots whenever the date changes, and clear a
-  // previously chosen slot that no longer applies.
+  const selectItems =
+    treatmentOptions && treatmentOptions.length > 0
+      ? treatmentOptions.map((t) => ({ value: t.name, label: t.name }))
+      : TREATMENTS.map((t) => ({ value: t.value, label: t.label }));
+
   useEffect(() => {
     if (!selectedDate) {
-      setSlots([]);
       return;
     }
     let cancelled = false;
-    setLoadingSlots(true);
+    Promise.resolve().then(() => {
+      if (!cancelled) setLoadingSlots(true);
+    });
     getAvailableSlots(selectedDate).then((result) => {
       if (cancelled) return;
       setSlots(result);
@@ -62,6 +66,8 @@ export function BookingFormStep({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedDate]);
 
+  const visibleSlots = selectedDate ? slots : [];
+
   return (
     <>
       <DialogHeader className="pb-0">
@@ -69,7 +75,8 @@ export function BookingFormStep({
           Book an appointment
         </DialogTitle>
         <DialogDescription className="text-sm text-muted-foreground">
-          Pick a treatment, date, and time — we&apos;ll email you a code to confirm.
+          Pick a treatment, date, and time to send your request to{" "}
+          <span className="font-medium text-foreground">{clinicName}</span> on WhatsApp.
         </DialogDescription>
       </DialogHeader>
 
@@ -86,7 +93,7 @@ export function BookingFormStep({
                     <SelectValue placeholder="Select a treatment" />
                   </SelectTrigger>
                   <SelectContent>
-                    {TREATMENTS.map((t) => (
+                    {selectItems.map((t) => (
                       <SelectItem key={t.value} value={t.value}>
                         {t.label}
                       </SelectItem>
@@ -109,6 +116,7 @@ export function BookingFormStep({
                     <PopoverTrigger asChild>
                       <Button
                         id={field.name}
+                        type="button"
                         variant="outline"
                         aria-invalid={fieldState.invalid}
                         className={cn(
@@ -128,7 +136,6 @@ export function BookingFormStep({
                         disabled={(date) =>
                           date < new Date(new Date().setHours(0, 0, 0, 0))
                         }
-                        
                       />
                     </PopoverContent>
                   </Popover>
@@ -155,14 +162,14 @@ export function BookingFormStep({
                             ? "Pick a date first"
                             : loadingSlots
                               ? "Loading..."
-                              : slots.length === 0
-                                ? "No slots"
+                              : visibleSlots.length === 0
+                                ? "Closed / No slots"
                                 : "Select time"
                         }
                       />
                     </SelectTrigger>
                     <SelectContent>
-                      {slots.map((slot) => (
+                      {visibleSlots.map((slot) => (
                         <SelectItem key={slot} value={slot}>
                           {slot}
                         </SelectItem>
@@ -192,36 +199,37 @@ export function BookingFormStep({
             )}
           />
 
-          <div className="grid grid-cols-2 gap-3">
-            <Controller
-              name="email"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor={field.name}>Email</FieldLabel>
-                  <Input
-                    {...field}
-                    id={field.name}
-                    type="email"
-                    aria-invalid={fieldState.invalid}
-                    placeholder="you@email.com"
-                  />
-                  {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-                </Field>
-              )}
-            />
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Controller
               name="phone"
               control={form.control}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor={field.name}>Phone</FieldLabel>
+                  <FieldLabel htmlFor={field.name}>Phone / WhatsApp</FieldLabel>
                   <Input
                     {...field}
                     id={field.name}
                     type="tel"
                     aria-invalid={fieldState.invalid}
                     placeholder="+91 XXXXX XXXXX"
+                  />
+                  {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                </Field>
+              )}
+            />
+
+            <Controller
+              name="email"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor={field.name}>Email (optional)</FieldLabel>
+                  <Input
+                    {...field}
+                    id={field.name}
+                    type="email"
+                    aria-invalid={fieldState.invalid}
+                    placeholder="you@email.com"
                   />
                   {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                 </Field>
@@ -238,8 +246,8 @@ export function BookingFormStep({
                 <Textarea
                   {...field}
                   id={field.name}
-                  rows={3}
-                  placeholder="Anything the dentist should know before your visit"
+                  rows={2}
+                  placeholder="Any tooth concern or preferred callback time"
                 />
                 {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
               </Field>
@@ -247,20 +255,12 @@ export function BookingFormStep({
           />
         </FieldGroup>
 
-        {submitError && (
-          <p className="rounded-lg bg-destructive/10 p-3 text-sm text-destructive">
-            {submitError}
-          </p>
-        )}
-
-        <Button type="submit" disabled={isSending} className="w-full">
-          {isSending ? (
-            <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Sending code...
-            </>
-          ) : (
-            "Continue"
-          )}
+        <Button
+          type="submit"
+          className="h-11 w-full rounded-full bg-[#0C6E62] text-white hover:bg-[#09584E]"
+        >
+          <MessageCircle className="mr-2 h-4 w-4" />
+          Send Booking on WhatsApp
         </Button>
       </form>
     </>

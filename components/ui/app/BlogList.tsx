@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { BLOGS, BLOG_CATEGORIES } from "@/lib/data";
-import { ArrowRight, Search, Sparkles } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import Image from "next/image";
+import { BookingDialog } from "@/components/ui/app/bookingDialog";
 
 export function BlogList() {
   const [cat, setCat] = useState("All");
@@ -15,7 +16,7 @@ export function BlogList() {
   );
 
   return (
-    <section className="px-4 py-20 sm:px-6 lg:px-8">
+    <section className="px-4 py-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap gap-2">
@@ -40,7 +41,8 @@ export function BlogList() {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search articles..."
-              className="w-full rounded-full border border-border/60 bg-background py-2 pl-9 pr-4 text-sm outline-none ring-0"
+              aria-label="Search articles"
+              className="w-full rounded-full border border-border/60 bg-background py-2.5 pl-9 pr-4 text-sm outline-none ring-0"
             />
           </div>
         </div>
@@ -49,18 +51,20 @@ export function BlogList() {
           {list.map((b) => (
             <article
               key={b.slug}
-              className="group overflow-hidden rounded-3xl border border-border/60 bg-background/70 transition-all hover:-translate-y-1 hover:shadow-lg"
+              className="group overflow-hidden rounded-3xl border border-border/60 bg-background/80 transition-all hover:-translate-y-1 hover:shadow-lg"
             >
               <div className="relative aspect-16/10 bg-linear-to-br from-primary/10 via-secondary/20 to-mint/20">
-              <Image src={b.image} alt={b.title} fill />
-                {/* <div className="absolute inset-0 grid place-items-center text-primary/30">
-                
-                  <Sparkles className="size-14" />
-                </div> */}
+                <Image
+                  src={b.image}
+                  alt={b.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover"
+                />
               </div>
               <div className="p-6">
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="rounded-full bg-muted px-2.5 py-1 text-muted-foreground">
+                  <span className="rounded-full bg-muted px-2.5 py-1 text-foreground/80">
                     {b.category}
                   </span>
                   <span className="text-muted-foreground">{b.read} read</span>
@@ -69,12 +73,14 @@ export function BlogList() {
                   {b.title}
                 </h2>
                 <p className="mt-2 text-sm text-muted-foreground">{b.excerpt}</p>
-                <a
-                  href="#"
-                  className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary"
-                >
-                  Read article <ArrowRight className="size-4" />
-                </a>
+                <BookingDialog note={`Question about: ${b.title}`}>
+                  <button
+                    type="button"
+                    className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary"
+                  >
+                    Ask a dentist <ArrowRight className="size-4" />
+                  </button>
+                </BookingDialog>
               </div>
             </article>
           ))}

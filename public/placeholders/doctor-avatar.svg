@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" fill="#E8F5F3"/>
+  <circle cx="300" cy="165" r="64" fill="#FFFFFF" stroke="#A7D4CF" stroke-width="2"/>
+  <circle cx="300" cy="148" r="24" fill="#0E747A" fill-opacity="0.75"/>
+  <path d="M258 210c8-20 24-30 42-30s34 10 42 30" stroke="#0E747A" stroke-width="10" stroke-linecap="round"/>
+  <rect x="175" y="270" width="250" height="16" rx="8" fill="#C5E4E0"/>
+  <rect x="215" y="302" width="170" height="12" rx="6" fill="#D7ECEA"/>
+  <text x="300" y="368" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#0E747A">Specialist Avatar Placeholder</text>
+</svg>

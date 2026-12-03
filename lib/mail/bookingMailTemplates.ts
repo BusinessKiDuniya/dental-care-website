@@ -21,7 +21,7 @@ function wrapper(bodyHtml: string): string {
       </div>
     </div>
     <p style="text-align:center;color:${MUTED};font-family:Arial,Helvetica,sans-serif;font-size:12px;margin-top:20px;">
-      Super Dental
+      Demo Dental Care, Sample City
     </p>
   </div>`;
 }

@@ -103,9 +103,9 @@ async function handleSendOTP(body: { email: string; name: string }) {
 
   try {
     await transporter.sendMail({
-      from: `"Super Dental" <${process.env.SMTP_USER}>`,
+      from: `"Demo Dental Care" <${process.env.SMTP_USER}>`,
       to: email,
-      subject: `${otp} is your Super Dental booking code`,
+      subject: `${otp} is your Demo Dental Care booking code`,
       html: createBookingOtpMail(firstName, otp),
     });
   } catch (err) {
@@ -177,14 +177,14 @@ async function handleVerifyAndSubmit(body: {
   try {
     await Promise.all([
       transporter.sendMail({
-        from: `"Super Dental Bookings" <${process.env.SMTP_USER}>`,
+        from: `"Demo Dental Care Bookings" <${process.env.SMTP_USER}>`,
         to: process.env.NOTIFY_EMAIL,
         replyTo: payload.email,
         subject: `New booking: ${payload.name} — ${payload.treatment}`,
         html: createNewBookingMailForClinic(payload),
       }),
       transporter.sendMail({
-        from: `"Super Dental" <${process.env.SMTP_USER}>`,
+        from: `"Demo Dental Care" <${process.env.SMTP_USER}>`,
         to: payload.email,
         subject: `Your appointment request is confirmed, ${firstName}`,
         html: createBookingConfirmationMail(firstName, payload),

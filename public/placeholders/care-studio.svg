@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" fill="none">
+  <defs>
+    <linearGradient id="cbg" x1="0" y1="0" x2="640" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EBF6F5"/>
+      <stop offset="100%" stop-color="#DDF0EC"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="800" rx="32" fill="url(#cbg)"/>
+  <circle cx="320" cy="310" r="140" fill="#FFFFFF" stroke="#B7DDD8" stroke-width="2"/>
+  <path d="M265 310l35 35 75-80" stroke="#0E747A" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="140" y="510" width="360" height="24" rx="12" fill="#FFFFFF"/>
+  <rect x="190" y="556" width="260" height="16" rx="8" fill="#C6E4E0"/>
+  <rect x="220" y="590" width="200" height="16" rx="8" fill="#D6ECE9"/>
+  <text x="320" y="680" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#0E747A">Clinic Care Placeholder</text>
+</svg>
